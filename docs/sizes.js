@@ -57,7 +57,7 @@ window.SIZES={
 "docs/plans/3D_3_assemble.png": 105839,
 "docs/plans/3D_4_detail_angle.png": 194845,
 "docs/sequence_montage_essais.md": 1639,
-"docs/sizes.js": 3189,
+"docs/sizes.js": 3772,
 "docs/thumbs/01_coupe_verticale.jpg": 21637,
 "docs/thumbs/02_detail_serrage.jpg": 17841,
 "docs/thumbs/03_face_et_plan.jpg": 8066,
