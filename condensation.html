@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>La condensation en six schémas animés — Les Veilleurs</title>
+<link rel="stylesheet" href="lv.css">
+<style>
+.anim{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px;margin:14px 0 6px}
+.anim svg{width:100%;height:auto;display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px}
+.anim .cap{font-size:12px;color:#666;margin:6px 2px 0}
+.mol{fill:#5a7d8c}
+.drop{fill:#4a90c2;opacity:0;animation:drop 6s infinite;transform-box:fill-box;transform-origin:center}
+.drop.d1{animation-delay:.6s}.drop.d2{animation-delay:1.4s}.drop.d3{animation-delay:2.2s}.drop.d4{animation-delay:3s}.drop.d5{animation-delay:3.6s}.drop.d6{animation-delay:4.2s}
+@keyframes drop{0%{opacity:0;transform:scale(.2)}20%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+.fall{fill:#4a90c2;animation:fall 3s linear infinite;transform-box:fill-box}
+@keyframes fall{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(60px);opacity:0}}
+.wiggle{animation:wig 2.4s ease-in-out infinite alternate}
+@keyframes wig{from{transform:translate(0,0)}to{transform:translate(6px,-5px)}}
+.wiggle.s{animation-duration:4.5s}
+.cool{animation:cool 8s ease-in-out infinite}
+@keyframes cool{0%,15%{fill:#f2c27a}50%,65%{fill:#9fc7d6}100%{fill:#f2c27a}}
+.lvl{animation:lvl 8s ease-in-out infinite;transform-box:fill-box}
+@keyframes lvl{0%,15%{transform:translateY(0)}50%,65%{transform:translateY(70px)}100%{transform:translateY(0)}}
+.fog{fill:#dfe9ee;opacity:0;animation:fog 6s ease-in-out infinite}
+@keyframes fog{0%{opacity:0}40%{opacity:.9}70%{opacity:.9}100%{opacity:0}}
+.ray{stroke:#9fb7c4;stroke-width:1.2;stroke-dasharray:4 4;animation:ray 1.6s linear infinite}
+@keyframes ray{to{stroke-dashoffset:-16}}
+.vap{fill:none;stroke:#5a7d8c;stroke-width:1.4;stroke-dasharray:3 5;animation:ray 1.2s linear infinite}
+.rot{fill:#7a5a3a;opacity:0;animation:rot 7s ease-in infinite}
+@keyframes rot{0%,30%{opacity:0}100%{opacity:.75}}
+.therm{animation:therm 8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes therm{0%,15%{transform:scaleY(1)}50%,65%{transform:scaleY(.35)}100%{transform:scaleY(1)}}
+.lbl{fill:#2b2b2b}.acc{fill:#5a7d8c}.red{fill:#9b4a3a}.grn{fill:#4d7a5c}
+.stone{fill:#c9ae7c}.glass{fill:#cfe3ea;stroke:#5a7d8c;stroke-width:1}
+</style>
+</head>
+<body>
+<div id="gate"></div>
+<div id="topbar"></div>
+<header id="hdr"></header>
+<nav id="nav"></nav>
+<main>
+  <section id="intro"></section>
+  <section id="s1"></section>
+  <section id="s2"></section>
+  <section id="s3"></section>
+  <section id="s4"></section>
+  <section id="s5"></section>
+  <section id="s6"></section>
+  <section id="documents"></section>
+  <section id="journal"></section>
+</main>
+<footer id="foot"></footer>
+<script src="docs/sizes.js"></script>
+<script src="data_cond.js"></script>
+<script src="lv.js"></script>
+<script>
+LV.init(window.DATA, "aquarium", ({t, esc}) => {
+  const D = window.DATA, $ = s => document.querySelector(s);
+  const mols = (x0,y0,w,h,n,slow,seed) => { let s=""; for(let i=0;i<n;i++){const r=Math.abs(Math.sin(seed+i*7.3)), q=Math.abs(Math.cos(seed+i*3.1)); s+=`<circle class="mol wiggle${slow?" s":""}" cx="${(x0+r*w).toFixed(0)}" cy="${(y0+q*h).toFixed(0)}" r="2.6" style="animation-delay:${(-(i%7)*.37).toFixed(2)}s"/>`;} return s; };
+  const drops = (pts) => pts.map((p,i)=>`<ellipse class="drop d${(i%6)+1}" cx="${p[0]}" cy="${p[1]}" rx="3.2" ry="4.2"/>`).join("");
+  const sec = (id, S, svg) => { $("#"+id).innerHTML = `<h2>${esc(t(S.titre))}</h2><div class="anim">${svg}<div class="cap">${esc(t(S.cap))}</div></div>${S.p.map(x=>`<p>${esc(t(x))}</p>`).join("")}`; };
+
+  $("#intro").innerHTML = `<h2>${esc(t(D.intro.titre))}</h2><p>${esc(t(D.intro.texte))}</p><p class="note">${esc(t(D.intro.note))}</p>`;
+
+  // 1 — saturation : boîte d'air que l'on refroidit, le niveau "capacité" descend, l'excédent condense
+  sec("s1", D.s1, `<svg viewBox="0 0 760 236">
+    <rect x="20" y="20" width="300" height="180" class="cool" stroke="#2b2b2b"/>
+    ${mols(30,30,280,160,26,false,1.3)}
+    ${drops([[40,180],[90,186],[150,182],[210,188],[270,184],[120,192]])}
+    <text x="30" y="215" class="lbl">air enfermé — chaud puis froid, puis chaud</text>
+    <g transform="translate(360,20)">
+      <rect x="0" y="0" width="40" height="180" fill="#f4f0e8" stroke="#2b2b2b"/>
+      <g class="lvl"><rect x="0" y="0" width="40" height="22" fill="#9b4a3a" opacity=".85"/><text x="48" y="14" class="red">capacité maximale</text></g>
+      <rect x="0" y="92" width="40" height="88" fill="#5a7d8c" opacity=".6"/>
+      <text x="48" y="100" class="acc">eau réellement</text><text x="48" y="113" class="acc">contenue (fixe)</text>
+      <text x="0" y="202" class="lbl" font-size="10.5">quand la capacité passe sous le contenu :</text><text x="0" y="215" class="lbl" font-size="10.5">l'excédent condense</text>
+    </g>
+    <g transform="translate(600,20)" font-size="10.5">
+      <text x="0" y="12" class="lbl">capacité (g/m³)</text>
+      <text x="0" y="32">50 °C  83</text><text x="0" y="48">40 °C  51</text><text x="0" y="64">30 °C  30</text><text x="0" y="80">20 °C  17</text><text x="0" y="96">10 °C  9,4</text><text x="0" y="112">0 °C  4,8</text><text x="0" y="128">−15 °C  1,6</text>
+      <text x="0" y="156" class="lbl">elle double</text><text x="0" y="170" class="lbl">tous les 10 °C</text>
+    </g></svg>`);
+
+  // 2 — pierre vs carton
+  sec("s2", D.s2, `<svg viewBox="0 0 720 236">
+    <rect x="20" y="20" width="680" height="180" fill="#fff6e8" stroke="#ddd"/>
+    <text x="30" y="40" class="lbl">air du printemps : 22 °C, 80 % — point de rosée 18 °C</text>
+    ${mols(30,45,660,140,40,true,2.1)}
+    <rect x="120" y="110" width="160" height="80" class="stone" stroke="#8a6f3f"/>
+    <text x="130" y="152" class="lbl">PIERRE  10 °C</text><text x="130" y="168" class="lbl" font-size="10">lourde, lente, lisse</text>
+    ${drops([[130,112],[165,110],[200,113],[235,110],[268,112],[182,116]])}
+    <rect x="440" y="130" width="160" height="60" fill="#e8d9b5" stroke="#b89b60"/>
+    <text x="450" y="165" class="lbl">CARTON  10 → 21 °C</text><text x="450" y="181" class="lbl" font-size="10">léger, isolant, poreux</text>
+    <g class="therm"><rect x="415" y="120" width="8" height="70" fill="#9b4a3a"/></g><text x="400" y="118" class="red" font-size="10">se réchauffe</text>
+    <text x="30" y="212" class="lbl" font-size="10.5">même cave, même air : la surface froide et dense passe sous 18 °C et se couvre ;</text><text x="30" y="225" class="lbl" font-size="10.5">le carton remonte au-dessus de 18 °C avant de se mouiller</text>
+  </svg>`);
+
+  // 3 — tube de climatisation
+  sec("s3", D.s3, `<svg viewBox="0 0 720 240">
+    <text x="20" y="22" class="lbl">local : 26 °C, 60 % — point de rosée 17,5 °C</text>
+    ${mols(20,30,680,60,30,true,3.7)}
+    <rect x="40" y="110" width="280" height="26" rx="13" fill="#9fc7d6" stroke="#5a7d8c"/>
+    <text x="60" y="128" class="lbl">tube nu à 7 °C</text>
+    ${drops([[70,138],[120,139],[170,138],[220,139],[270,138],[300,139]])}
+    <g transform="translate(0,150)">${[90,150,210,270].map((x,i)=>`<circle class="fall" cx="${x}" cy="0" r="3" style="animation-delay:${i*.7}s"/>`).join("")}</g>
+    <text x="40" y="225" class="red">il « sue » : eau au sol, rouille, plafonds tachés</text>
+    <rect x="400" y="100" width="280" height="46" rx="23" fill="#e8e2d4" stroke="#8a8a8a"/>
+    <rect x="410" y="110" width="260" height="26" rx="13" fill="#9fc7d6" stroke="#5a7d8c"/>
+    <text x="430" y="128" class="lbl">tube à 7 °C sous isolant</text>
+    <text x="400" y="170" class="grn">isolant à 24 °C en surface : sec</text>
+    <text x="400" y="190" class="lbl" font-size="10.5">isolant fermé à la vapeur, joints collés :</text>
+    <text x="400" y="204" class="lbl" font-size="10.5">sinon elle migre jusqu'au tube et condense dessous</text>
+    <text x="400" y="225" class="lbl" font-size="10.5">l'évaporateur condense exprès : bac + évacuation</text>
+  </svg>`);
+
+  // 4 — cuisine en hiver
+  sec("s4", D.s4, `<svg viewBox="0 0 720 230">
+    <rect x="20" y="20" width="330" height="190" fill="#fff6e8"/><text x="30" y="40" class="lbl">DEDANS  20 °C, 75 % (cuisson, douche)</text><text x="30" y="54" class="lbl" font-size="10">point de rosée 15,5 °C</text>
+    ${mols(30,60,300,120,34,false,4.4)}
+    <rect x="350" y="20" width="20" height="190" class="glass"/><text x="364" y="140" class="lbl" font-size="9" transform="rotate(-90 364 140)">vitre simple</text>
+    <rect class="fog" x="342" y="30" width="8" height="170"/>
+    ${drops([[346,70],[346,110],[346,150],[346,185],[346,90],[346,130]])}
+    <rect x="370" y="20" width="330" height="190" fill="#e9f0f4"/><text x="380" y="40" class="lbl">DEHORS  0 °C, 90 %</text><text x="380" y="54" class="lbl" font-size="10">point de rosée −1,4 °C</text>
+    ${mols(380,60,310,120,10,true,5.2)}
+    <text x="380" y="195" class="grn">face extérieure 2 °C &gt; −1,4 °C : sèche</text>
+    <text x="30" y="200" class="red">face intérieure à 6 °C : sous 15,5 °C, buée</text>
+  </svg>`);
+
+  // 5 — châssis bois
+  sec("s5", D.s5, `<svg viewBox="0 0 720 246">
+    <g transform="translate(20,0)">
+      <text x="0" y="20" class="lbl">MAL : peinture étanche dehors, bois nu dedans</text>
+      <rect x="0" y="40" width="120" height="170" fill="#fff6e8"/><text x="6" y="56" class="lbl" font-size="10">dedans 20 °C, 60 %</text>
+      <rect x="120" y="40" width="90" height="170" fill="#d9b98a" stroke="#8a6f3f"/><text x="140" y="130" class="lbl">bois</text>
+      <rect x="210" y="40" width="6" height="170" fill="#2b2b2b"/><text x="222" y="60" class="lbl" font-size="10">peinture</text><text x="222" y="72" class="lbl" font-size="10">dehors 0 °C</text>
+      ${[70,100,130,160,190].map(y=>`<path class="vap" d="M60 ${y} H200"/>`).join("")}
+      <rect class="rot" x="185" y="40" width="25" height="170"/>
+      ${drops([[200,80],[200,120],[200,160],[200,100],[200,140],[200,180]])}
+      <text x="0" y="226" class="red" font-size="10.5">la vapeur traverse le bois, bute sur la</text><text x="0" y="238" class="red" font-size="10.5">peinture froide et condense : pourriture</text>
+    </g>
+    <g transform="translate(380,0)">
+      <text x="0" y="20" class="lbl">BIEN : étanche dedans, respirant dehors</text>
+      <rect x="0" y="40" width="120" height="170" fill="#fff6e8"/><text x="6" y="56" class="lbl" font-size="10">dedans 20 °C, 60 %</text>
+      <rect x="120" y="40" width="6" height="170" fill="#2b2b2b"/><text x="6" y="190" class="lbl" font-size="10">peinture / vernis</text><text x="6" y="202" class="lbl" font-size="10">= pare-vapeur</text>
+      <rect x="126" y="40" width="90" height="170" fill="#d9b98a" stroke="#8a6f3f"/><text x="146" y="130" class="lbl">bois sec</text>
+      <rect x="216" y="40" width="6" height="170" fill="#8a8a8a" stroke-dasharray="2 2"/><text x="228" y="60" class="lbl" font-size="10">lasure</text><text x="228" y="72" class="lbl" font-size="10">microporeuse</text>
+      ${[100,160].map(y=>`<path class="vap" d="M60 ${y} H112"/>`).join("")}
+      <text x="0" y="226" class="grn" font-size="10.5">la vapeur est arrêtée du côté chaud ;</text><text x="0" y="238" class="grn" font-size="10.5">ce qui entre quand même ressort vers le froid</text>
+    </g>
+  </svg>`);
+
+  // 6 — café vs aquarium
+  sec("s6", D.s6, `<svg viewBox="0 0 760 290">
+    <rect x="0" y="0" width="760" height="290" fill="#1f2a30"/>
+    <text x="20" y="22" fill="#cfe3ea">nuit claire sur la digue — air 10 °C, 90 %, point de rosée 8,5 °C — ciel « vu » à −40 °C</text>
+    <g transform="translate(60,40)">
+      ${[0,25,50,75,100,125,150].map(x=>`<path class="ray" d="M${x+20} 150 L${x+20} 40"/>`).join("")}
+      <rect x="10" y="150" width="190" height="6" fill="#b0b8bd"/><rect x="30" y="156" width="6" height="50" fill="#b0b8bd"/><rect x="174" y="156" width="6" height="50" fill="#b0b8bd"/>
+      ${drops([[30,148],[60,147],[95,148],[130,147],[165,148],[110,150]])}
+      <text x="10" y="178" fill="#f2c27a">table de café : tôle fine,</text><text x="10" y="192" fill="#f2c27a">horizontale, voit tout le ciel</text>
+      <text x="10" y="208" fill="#e9a08a">−4 °C sous l'air : 6 °C &lt; 8,5 → rosée</text>
+    </g>
+    <g transform="translate(400,40)">
+      ${[0,25,50].map(x=>`<path class="ray" d="M${x+100} 120 L${x+180} 40"/>`).join("")}
+      <rect x="0" y="40" width="240" height="170" class="stone"/><text x="10" y="200" fill="#5a4a28" font-size="10.5">socle pierre 7 t — 14 °C</text>
+      <rect x="30" y="70" width="190" height="110" fill="#eef4f7"/><text x="40" y="130" fill="#2b2b2b" font-size="10.5">166 kg de cristal — 13 °C</text>
+      <rect x="220" y="60" width="10" height="130" class="glass"/><text x="240" y="100" fill="#cfe3ea" font-size="10">vitre</text><text x="240" y="112" fill="#cfe3ea" font-size="10">verticale</text><text x="240" y="124" fill="#cfe3ea" font-size="10">11 °C</text>
+      <text x="0" y="228" fill="#9fd6a8" font-size="10.5">vitre : demi-ciel, chauffée par derrière → 11 °C &gt; 8,5 : sèche</text>
+    </g>
+  </svg>`);
+});
+</script>
+</body>
+</html>
