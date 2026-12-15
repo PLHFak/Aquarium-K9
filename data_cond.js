@@ -61,7 +61,8 @@ window.DATA = {
   documents: [
     {groupe: L("Pages liées"), items:[
       {id:"LV-AQ-ASS-07", rev:"1", date:"25-11-26", statut:"ÉTUDE", titre:L("Rosée extérieure et équilibrage de pression — modèle horaire et dessin retenu"), files:[{fmt:"WEB", u:"rosee-equilibrage", ext:true}]},
-      {id:"LV-AQ-WEB-01", rev:"1.3", date:"15-12-26", statut:"CONSULTATION", titre:L("Dossier de l'aquarium — section « Comprendre la condensation » (cours et table)"), files:[{fmt:"WEB", u:"/#condensation", ext:true}]}
+      {id:"LV-AQ-WEB-01", rev:"1.5", date:"15-12-26", statut:"CONSULTATION", titre:L("Dossier de l'aquarium — section « Dessiccant » : fonctionnement, bilan d'eau sur dix ans, dimensionnement"), files:[{fmt:"WEB", u:"/#dessiccant", ext:true}]},
+      {id:"LV-AQ-WEB-01", rev:"1.5", date:"15-12-26", statut:"CONSULTATION", titre:L("Dossier de l'aquarium — section « Comprendre la condensation » (cours et table)"), files:[{fmt:"WEB", u:"/#condensation", ext:true}]}
     ]}
   ],
   journal: [
